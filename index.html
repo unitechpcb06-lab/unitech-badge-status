@@ -73,6 +73,7 @@
   }
   input[type="text"]{
     flex:1;
+    min-width:0;
     padding:14px 16px;
     border:2px solid #e5e7eb;
     border-radius:10px;
@@ -90,6 +91,7 @@
     border:none;
     border-radius:10px;
     padding:0 22px;
+    white-space:nowrap;
     font-size:15px;
     font-weight:600;
     cursor:pointer;
@@ -154,12 +156,53 @@
     font-weight:700;
     margin-bottom:4px;
   }
+  .notfound{
+    margin-top:14px;
+    background:#fff7ed;
+    border:1px solid #fed7aa;
+    border-radius:10px;
+    padding:14px 16px;
+    font-size:14px;
+    color:#7c2d12;
+    line-height:1.7;
+  }
+  .notfound .nf-title{
+    font-weight:700;
+    margin-bottom:4px;
+  }
+  .notfound ol{
+    margin:0;
+    padding-left:20px;
+  }
+  .notfound .nf-help{
+    margin-top:8px;
+    font-size:13px;
+    color:#9a3412;
+  }
+  .line-card{
+    background:#f0fdf4;
+    border:1px solid #86efac;
+    border-radius:12px;
+    padding:16px;
+    margin-bottom:24px;
+  }
+  .line-card .line-title{
+    font-weight:700;
+    font-size:15px;
+    color:#14532d;
+  }
+  .line-card .line-desc{
+    margin-top:4px;
+    font-size:13px;
+    color:#166534;
+    line-height:1.6;
+  }
   .line-btn{
     display:flex;
     align-items:center;
     justify-content:center;
     gap:8px;
-    margin-top:28px;
+    margin-top:12px;
     padding:14px 16px;
     background:#06c755;
     color:#fff;
@@ -197,7 +240,16 @@
   <h1>เช็คสถานะบัตรพนักงาน</h1>
   <p class="sub">UNITECH PCB (Thailand) — กรอกรหัสพนักงานเพื่อตรวจสอบสถานะ</p>
 
-  <label for="empCode">รหัสพนักงาน</label>
+  <div class="line-card">
+    <div class="line-title">ผ่านทดลองงานแล้ว? แอดไลน์เพื่อทำบัตรพนักงาน</div>
+    <div class="line-desc">ส่งรูปและข้อมูลสำหรับทำบัตรได้ที่ LINE OA นี้ (รับเฉพาะเรื่องบัตรพนักงานเท่านั้น)</div>
+    <a class="line-btn" href="https://lin.ee/P0kutO9" target="_blank" rel="noopener">
+      <span class="line-icon">💬</span>
+      <span>แอดไลน์ @026fnjdz</span>
+    </a>
+  </div>
+
+  <label for="empCode">เช็คสถานะ: รหัสพนักงาน</label>
   <div class="input-row">
     <input type="text" id="empCode" placeholder="เช่น 12345" inputmode="numeric" autocomplete="off">
     <button id="checkBtn" onclick="checkStatus()">เช็คเลย</button>
@@ -207,6 +259,14 @@
     <div class="name" id="nameLine"></div>
     <div id="badgeLine"></div>
     <div class="appointment" id="appointmentLine" style="display:none;"></div>
+    <div class="notfound" id="notFoundBox" style="display:none;">
+      <div class="nf-title">รหัสที่ไม่ปรากฏในระบบนี้ มี 2 กรณี</div>
+      <ol>
+        <li>ได้รับบัตรพนักงานแล้ว</li>
+        <li>รายชื่อยังไม่เข้าระบบนี้</li>
+      </ol>
+      <div class="nf-help">หากตรวจสอบรหัสแล้วยังไม่แน่ใจ สอบถามเรื่องบัตรพนักงานผ่าน LINE OA @026fnjdz ด้านบนได้เลย</div>
+    </div>
     <div class="note" id="noteLine"></div>
   </div>
 
@@ -214,11 +274,7 @@
     <ol id="stepsList"></ol>
   </div>
 
-  <a class="line-btn" href="https://lin.ee/P0kutO9" target="_blank" rel="noopener">
-    <span class="line-icon">💬</span>
-    <span>สอบถามเรื่องบัตรพนักงานผ่าน LINE OA</span>
-  </a>
-  <p class="footer-note">หากรหัสไม่พบในระบบ หรือมีข้อสงสัยเกี่ยวกับบัตรพนักงาน ทักมาได้ที่ LINE OA ด้านบน<br>(LINE OA นี้รับเฉพาะเรื่องบัตรพนักงานเท่านั้น)</p>
+  <p class="footer-note">หากรหัสไม่พบในระบบ หรือมีข้อสงสัยเกี่ยวกับบัตรพนักงาน ทักมาได้ที่ LINE OA @026fnjdz ด้านบน<br>(LINE OA นี้รับเฉพาะเรื่องบัตรพนักงานเท่านั้น)</p>
 </div>
 
 <script>
@@ -252,6 +308,7 @@ const resultBox = document.getElementById("resultBox");
 const nameLine = document.getElementById("nameLine");
 const badgeLine = document.getElementById("badgeLine");
 const appointmentLine = document.getElementById("appointmentLine");
+const notFoundBox = document.getElementById("notFoundBox");
 const noteLine = document.getElementById("noteLine");
 const stepsBox = document.getElementById("stepsBox");
 const stepsList = document.getElementById("stepsList");
@@ -277,9 +334,14 @@ async function checkStatus(){
     const data = await res.json();
 
     if (!data.found){
-      showError("ไม่พบรหัสพนักงานนี้ในระบบ กรุณาตรวจสอบรหัสอีกครั้ง หรือติดต่อ HR");
+      if (data.error === "CODE_NOT_FOUND"){
+        showError("ไม่พบรหัสพนักงานนี้ในระบบ", true);
+      } else {
+        showError("ระบบขัดข้อง กรุณาลองใหม่อีกครั้ง หรือแจ้งผ่าน LINE OA");
+      }
       return;
     }
+    notFoundBox.style.display = "none";
 
     const statusInfo = STATUS_MAP[data.status] || { cls: "status-error", label: data.status };
     nameLine.textContent = data.name ? `พนักงาน: ${data.name}` : "";
@@ -309,11 +371,12 @@ async function checkStatus(){
   }
 }
 
-function showError(msg){
+function showError(msg, showNotFoundNote){
   nameLine.textContent = "";
   badgeLine.innerHTML = `<span class="status-badge status-error"><span class="dot"></span>${msg}</span>`;
   noteLine.textContent = "";
   appointmentLine.style.display = "none";
+  notFoundBox.style.display = showNotFoundNote ? "block" : "none";
   resultBox.classList.add("show");
 }
 </script>
