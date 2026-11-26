@@ -3,6 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Myanmar:wght@400;700&display=swap" rel="stylesheet">
 <title>เช็คสถานะบัตรพนักงาน | UNITECH PCB</title>
 <style>
   :root{
@@ -24,7 +27,7 @@
   *{box-sizing:border-box;}
   body{
     margin:0;
-    font-family:"Sarabun","Prompt","Segoe UI",sans-serif;
+    font-family:"Sarabun","Prompt","Noto Sans Myanmar","PingFang TC","Microsoft JhengHei","Noto Sans TC","Segoe UI",sans-serif;
     background:var(--bg);
     color:var(--text);
     min-height:100vh;
@@ -231,28 +234,67 @@
     color:var(--muted);
     line-height:1.7;
   }
+  .lang-switch{
+    display:flex;
+    justify-content:center;
+    gap:6px;
+    margin:-12px 0 18px;
+  }
+  .lang-btn{
+    background:#eef2f7;
+    color:var(--muted);
+    border:1px solid #e5e7eb;
+    border-radius:999px;
+    padding:6px 10px;
+    font-size:13px;
+    font-weight:600;
+    cursor:pointer;
+    font-family:inherit;
+    white-space:nowrap;
+    display:inline-flex;
+    align-items:center;
+    gap:5px;
+  }
+  .lang-btn .flag{
+    border-radius:2px;
+    box-shadow:0 0 0 1px rgba(0,0,0,.15);
+    flex:none;
+  }
+  .lang-btn:hover{ background:#e2e8f0; }
+  .lang-btn.active{
+    background:var(--primary);
+    color:#fff;
+    border-color:var(--primary);
+  }
+  .lang-btn:disabled{ background:#eef2f7; }
 </style>
 </head>
 <body>
 
 <div class="card">
+  <div class="lang-switch" role="group" aria-label="Language">
+    <button type="button" class="lang-btn" data-lang="th"><svg class="flag" viewBox="0 0 30 20" width="20" height="13" aria-hidden="true"><rect width="30" height="20" fill="#a51931"/><rect y="3.33" width="30" height="13.34" fill="#f4f5f8"/><rect y="6.67" width="30" height="6.66" fill="#2d2a4a"/></svg><span>ไทย</span></button>
+    <button type="button" class="lang-btn" data-lang="zh"><svg class="flag" viewBox="0 0 30 20" width="20" height="13" aria-hidden="true"><rect width="30" height="20" fill="#fe0000"/><rect width="15" height="10" fill="#000095"/><circle cx="7.5" cy="5" r="3.3" fill="#fff"/><circle cx="7.5" cy="5" r="2.6" fill="#000095"/><circle cx="7.5" cy="5" r="2.1" fill="#fff"/></svg><span>繁體中文</span></button>
+    <button type="button" class="lang-btn" data-lang="my"><svg class="flag" viewBox="0 0 30 20" width="20" height="13" aria-hidden="true"><rect width="30" height="6.67" fill="#fecb00"/><rect y="6.67" width="30" height="6.66" fill="#34b233"/><rect y="13.33" width="30" height="6.67" fill="#ea2839"/><polygon points="15.00,4.00 16.48,8.56 21.28,8.56 17.40,11.38 18.88,15.94 15.00,13.12 11.12,15.94 12.60,11.38 8.72,8.56 13.52,8.56" fill="#fff"/></svg><span>မြန်မာ</span></button>
+  </div>
+
   <div class="logo-row"><span class="icon">🪪</span></div>
-  <h1>เช็คสถานะบัตรพนักงาน</h1>
-  <p class="sub">UNITECH PCB (Thailand) — กรอกรหัสพนักงานเพื่อตรวจสอบสถานะ</p>
+  <h1 data-i18n="title"></h1>
+  <p class="sub" data-i18n="sub"></p>
 
   <div class="line-card">
-    <div class="line-title">ผ่านทดลองงานแล้ว? แอดไลน์เพื่อทำบัตรพนักงาน</div>
-    <div class="line-desc">ส่งรูปและข้อมูลสำหรับทำบัตรได้ที่ LINE OA นี้ (รับเฉพาะเรื่องบัตรพนักงานเท่านั้น)</div>
+    <div class="line-title" data-i18n="lineTitle"></div>
+    <div class="line-desc" data-i18n="lineDesc"></div>
     <a class="line-btn" href="https://lin.ee/P0kutO9" target="_blank" rel="noopener">
       <span class="line-icon">💬</span>
-      <span>แอดไลน์ @026fnjdz</span>
+      <span data-i18n="lineBtn"></span>
     </a>
   </div>
 
-  <label for="empCode">เช็คสถานะ: รหัสพนักงาน</label>
+  <label for="empCode" data-i18n="label"></label>
   <div class="input-row">
-    <input type="text" id="empCode" placeholder="เช่น 12345" inputmode="numeric" autocomplete="off">
-    <button id="checkBtn" onclick="checkStatus()">เช็คเลย</button>
+    <input type="text" id="empCode" data-i18n-ph="placeholder" inputmode="numeric" autocomplete="off">
+    <button id="checkBtn" onclick="checkStatus()" data-i18n="checkBtn"></button>
   </div>
 
   <div class="result" id="resultBox">
@@ -260,12 +302,12 @@
     <div id="badgeLine"></div>
     <div class="appointment" id="appointmentLine" style="display:none;"></div>
     <div class="notfound" id="notFoundBox" style="display:none;">
-      <div class="nf-title">รหัสที่ไม่ปรากฏในระบบนี้ มี 2 กรณี</div>
+      <div class="nf-title" data-i18n="nfTitle"></div>
       <ol>
-        <li>ได้รับบัตรพนักงานแล้ว</li>
-        <li>รายชื่อยังไม่เข้าระบบนี้</li>
+        <li data-i18n="nf1"></li>
+        <li data-i18n="nf2"></li>
       </ol>
-      <div class="nf-help">หากตรวจสอบรหัสแล้วยังไม่แน่ใจ สอบถามเรื่องบัตรพนักงานผ่าน LINE OA @026fnjdz ด้านบนได้เลย</div>
+      <div class="nf-help" data-i18n="nfHelp"></div>
     </div>
     <div class="note" id="noteLine"></div>
   </div>
@@ -274,34 +316,204 @@
     <ol id="stepsList"></ol>
   </div>
 
-  <p class="footer-note">หากรหัสไม่พบในระบบ หรือมีข้อสงสัยเกี่ยวกับบัตรพนักงาน ทักมาได้ที่ LINE OA @026fnjdz ด้านบน<br>(LINE OA นี้รับเฉพาะเรื่องบัตรพนักงานเท่านั้น)</p>
+  <p class="footer-note">
+    <span data-i18n="footer1"></span><br>
+    <span data-i18n="footer2"></span>
+  </p>
 </div>
 
 <script>
-// ⚠️ แก้ URL นี้เป็น URL ของ Google Apps Script Web App ที่ deploy แล้ว
+// URL ของ Google Apps Script Web App
 const API_URL = "https://script.google.com/macros/s/AKfycbz2moHTKAPBkx-3Z5YpJTUeR24F-woL_it31BsSD_Qad5h_EMycGWXnXVG6XSk5D-nfJg/exec";
 
-const STATUS_MAP = {
-  "อยู่ระหว่างดำเนินการ": { cls: "status-pending",  label: "🟡 อยู่ระหว่างดำเนินการ" },
-  "ทำเสร็จแล้ว":          { cls: "status-done",     label: "🔵 ทำบัตรเสร็จแล้ว รอเรียกรับ" },
-  "รับบัตรแล้ว":          { cls: "status-received", label: "🟢 รับบัตรเรียบร้อยแล้ว" }
+// ===== คำแปล 3 ภาษา: ไทย / 繁體中文 / မြန်မာ =====
+const I18N = {
+  th: {
+    htmlLang: "th",
+    docTitle: "เช็คสถานะบัตรพนักงาน | UNITECH PCB",
+    title: "เช็คสถานะบัตรพนักงาน",
+    sub: "UNITECH PCB (Thailand) — กรอกรหัสพนักงานเพื่อตรวจสอบสถานะ",
+    lineTitle: "ผ่านทดลองงานแล้ว? แอดไลน์เพื่อทำบัตรพนักงาน",
+    lineDesc: "ส่งรูปและข้อมูลสำหรับทำบัตรได้ที่ LINE OA นี้ (รับเฉพาะเรื่องบัตรพนักงานเท่านั้น)",
+    lineBtn: "แอดไลน์ @026fnjdz",
+    label: "เช็คสถานะ: รหัสพนักงาน",
+    placeholder: "เช่น 12345",
+    checkBtn: "เช็คเลย",
+    checking: "กำลังเช็ค...",
+    employee: "พนักงาน: ",
+    status: {
+      "อยู่ระหว่างดำเนินการ": "🟡 อยู่ระหว่างดำเนินการ",
+      "ทำเสร็จแล้ว": "🔵 ทำบัตรเสร็จแล้ว รอเรียกรับ",
+      "รับบัตรแล้ว": "🟢 รับบัตรเรียบร้อยแล้ว"
+    },
+    steps: {
+      "อยู่ระหว่างดำเนินการ": [
+        "ข้อมูลของคุณอยู่ระหว่างการดำเนินการทำบัตรพนักงาน",
+        "กรุณารอการแจ้งเตือนจาก HR หรือกลับมาเช็คอีกครั้งภายหลัง"
+      ],
+      "ทำเสร็จแล้ว": [
+        "บัตรพนักงานของคุณทำเสร็จเรียบร้อยแล้ว",
+        "กรุณารอการนัดหมายวันรับบัตรจาก HR"
+      ],
+      "รับบัตรแล้ว": [
+        "คุณได้รับบัตรพนักงานเรียบร้อยแล้ว",
+        "หากบัตรสูญหายหรือชำรุด ติดต่อ HR เพื่อทำบัตรใหม่"
+      ]
+    },
+    aptTitle: "📅 นัดทำบัตรพนักงาน",
+    aptBody: (d) => `วันที่ ${d} เวลา 08:00-16:00 น.<br>ณ ห้องสรรหา (วันจันทร์-ศุกร์)`,
+    errNotFound: "ไม่พบรหัสพนักงานนี้ในระบบ",
+    errEmpty: "กรุณากรอกรหัสพนักงาน",
+    errSystem: "ระบบขัดข้อง กรุณาลองใหม่อีกครั้ง หรือแจ้งผ่าน LINE OA",
+    errConn: "เกิดข้อผิดพลาดในการเชื่อมต่อ กรุณาลองใหม่อีกครั้ง",
+    nfTitle: "รหัสที่ไม่ปรากฏในระบบนี้ มี 2 กรณี",
+    nf1: "ได้รับบัตรพนักงานแล้ว",
+    nf2: "รายชื่อยังไม่เข้าระบบนี้",
+    nfHelp: "หากตรวจสอบรหัสแล้วยังไม่แน่ใจ สอบถามเรื่องบัตรพนักงานผ่าน LINE OA @026fnjdz ด้านบนได้เลย",
+    footer1: "หากรหัสไม่พบในระบบ หรือมีข้อสงสัยเกี่ยวกับบัตรพนักงาน ทักมาได้ที่ LINE OA @026fnjdz ด้านบน",
+    footer2: "(LINE OA นี้รับเฉพาะเรื่องบัตรพนักงานเท่านั้น)"
+  },
+  zh: {
+    htmlLang: "zh-Hant",
+    docTitle: "員工證狀態查詢 | UNITECH PCB",
+    title: "員工證狀態查詢",
+    sub: "UNITECH PCB (Thailand) — 請輸入員工編號查詢狀態",
+    lineTitle: "已通過試用期？請加 LINE 辦理員工證",
+    lineDesc: "請透過此 LINE 官方帳號傳送辦證所需的照片與資料（僅受理員工證相關事項）",
+    lineBtn: "加入 LINE @026fnjdz",
+    label: "查詢狀態：員工編號",
+    placeholder: "例如 12345",
+    checkBtn: "查詢",
+    checking: "查詢中...",
+    employee: "員工：",
+    status: {
+      "อยู่ระหว่างดำเนินการ": "🟡 處理中",
+      "ทำเสร็จแล้ว": "🔵 員工證已製作完成，待通知領取",
+      "รับบัตรแล้ว": "🟢 已領取員工證"
+    },
+    steps: {
+      "อยู่ระหว่างดำเนินการ": [
+        "您的員工證正在辦理中",
+        "請等候人資部通知，或稍後再回來查詢"
+      ],
+      "ทำเสร็จแล้ว": [
+        "您的員工證已製作完成",
+        "請等候人資部通知領證日期"
+      ],
+      "รับบัตรแล้ว": [
+        "您已領取員工證",
+        "若員工證遺失或損壞，請聯絡人資部重新辦理"
+      ]
+    },
+    aptTitle: "📅 員工證辦理預約",
+    aptBody: (d) => `日期：${d}<br>時間：08:00–16:00<br>地點：招募室（週一至週五）`,
+    errNotFound: "系統中查無此員工編號",
+    errEmpty: "請輸入員工編號",
+    errSystem: "系統發生錯誤，請重試或透過 LINE 官方帳號回報",
+    errConn: "連線發生錯誤，請重試",
+    nfTitle: "查無此編號有 2 種情況",
+    nf1: "已領取員工證",
+    nf2: "名單尚未匯入本系統",
+    nfHelp: "若確認編號後仍不確定，可透過上方 LINE 官方帳號 @026fnjdz 詢問員工證相關事項",
+    footer1: "若查無編號或對員工證有疑問，請聯絡上方 LINE 官方帳號 @026fnjdz",
+    footer2: "（此帳號僅受理員工證相關事項）"
+  },
+  my: {
+    htmlLang: "my",
+    docTitle: "ဝန်ထမ်းကတ် အခြေအနေစစ်ရန် | UNITECH PCB",
+    title: "ဝန်ထမ်းကတ် အခြေအနေ စစ်ဆေးရန်",
+    sub: "UNITECH PCB (Thailand) — အခြေအနေစစ်ရန် ဝန်ထမ်းကုဒ်ကို ထည့်ပါ",
+    lineTitle: "စမ်းသပ်ကာလ ကျော်ပြီးပြီလား? ဝန်ထမ်းကတ်လုပ်ရန် LINE ထည့်ပါ",
+    lineDesc: "ကတ်လုပ်ရန် ဓာတ်ပုံနှင့် အချက်အလက်များကို ဤ LINE OA သို့ ပို့ပါ (ဝန်ထမ်းကတ်ဆိုင်ရာ ကိစ္စများကိုသာ လက်ခံပါသည်)",
+    lineBtn: "LINE @026fnjdz ထည့်ရန်",
+    label: "အခြေအနေစစ်ရန် - ဝန်ထမ်းကုဒ်",
+    placeholder: "ဥပမာ 12345",
+    checkBtn: "စစ်ဆေးမည်",
+    checking: "စစ်ဆေးနေသည်...",
+    employee: "ဝန်ထမ်း - ",
+    status: {
+      "อยู่ระหว่างดำเนินการ": "🟡 ဆောင်ရွက်နေဆဲ",
+      "ทำเสร็จแล้ว": "🔵 ကတ်ပြုလုပ်ပြီးပါပြီ၊ လက်ခံရန် စောင့်ဆိုင်းပါ",
+      "รับบัตรแล้ว": "🟢 ကတ်ကို လက်ခံရရှိပြီးပါပြီ"
+    },
+    steps: {
+      "อยู่ระหว่างดำเนินการ": [
+        "သင့်ဝန်ထမ်းကတ်ကို ဆောင်ရွက်နေဆဲ ဖြစ်ပါသည်",
+        "HR ၏ အကြောင်းကြားချက်ကို စောင့်ပါ သို့မဟုတ် နောက်မှ ပြန်စစ်ပါ"
+      ],
+      "ทำเสร็จแล้ว": [
+        "သင့်ဝန်ထမ်းကတ် ပြုလုပ်ပြီးစီးပါပြီ",
+        "ကတ်လက်ခံရမည့်ရက်ကို HR က အကြောင်းကြားမည်ကို စောင့်ပါ"
+      ],
+      "รับบัตรแล้ว": [
+        "သင်သည် ဝန်ထမ်းကတ်ကို လက်ခံရရှိပြီး ဖြစ်ပါသည်",
+        "ကတ်ပျောက်ဆုံး သို့မဟုတ် ပျက်စီးပါက HR ကို ဆက်သွယ်၍ ကတ်အသစ်လုပ်ပါ"
+      ]
+    },
+    aptTitle: "📅 ဝန်ထမ်းကတ်လုပ်ရန် ချိန်းဆိုချက်",
+    aptBody: (d) => `ရက်စွဲ - ${d}<br>အချိန် - 08:00–16:00<br>နေရာ - စုဆောင်းရေးအခန်း (Recruitment Room) (တနင်္လာ မှ သောကြာ)`,
+    errNotFound: "ဤဝန်ထမ်းကုဒ်ကို စနစ်တွင် မတွေ့ပါ",
+    errEmpty: "ဝန်ထမ်းကုဒ်ကို ထည့်ပါ",
+    errSystem: "စနစ် ချို့ယွင်းနေပါသည်။ ထပ်စမ်းကြည့်ပါ သို့မဟုတ် LINE OA မှ အကြောင်းကြားပါ",
+    errConn: "ချိတ်ဆက်မှု အမှားရှိပါသည်။ ထပ်စမ်းကြည့်ပါ",
+    nfTitle: "ကုဒ်မပေါ်ပါက အကြောင်းရင်း ၂ ချက် ရှိသည်",
+    nf1: "ဝန်ထမ်းကတ်ကို လက်ခံရရှိပြီး ဖြစ်သည်",
+    nf2: "အမည်စာရင်းကို ဤစနစ်သို့ မထည့်သွင်းရသေးပါ",
+    nfHelp: "ကုဒ်ကို စစ်ပြီးနောက်လည်း မသေချာပါက အထက်ရှိ LINE OA @026fnjdz မှ ဝန်ထမ်းကတ်ဆိုင်ရာ မေးမြန်းနိုင်ပါသည်",
+    footer1: "ကုဒ်မတွေ့ပါက သို့မဟုတ် ဝန်ထမ်းကတ်နှင့်ပတ်သက်၍ မေးစရာရှိပါက အထက်ရှိ LINE OA @026fnjdz သို့ ဆက်သွယ်ပါ",
+    footer2: "(ဤ LINE OA သည် ဝန်ထမ်းကတ်ဆိုင်ရာ ကိစ္စများကိုသာ လက်ခံပါသည်)"
+  }
 };
 
-const STEPS_MAP = {
-  "อยู่ระหว่างดำเนินการ": [
-    "ข้อมูลของคุณอยู่ระหว่างการดำเนินการทำบัตรพนักงาน",
-    "กรุณารอการแจ้งเตือนจาก HR หรือกลับมาเช็คอีกครั้งภายหลัง"
-  ],
-  "ทำเสร็จแล้ว": [
-    "บัตรพนักงานของคุณทำเสร็จเรียบร้อยแล้ว",
-    "กรุณารอการนัดหมายวันรับบัตรจาก HR"
-  ],
-  "รับบัตรแล้ว": [
-    "คุณได้รับบัตรพนักงานเรียบร้อยแล้ว",
-    "หากบัตรสูญหายหรือชำรุด ติดต่อ HR เพื่อทำบัตรใหม่"
-  ]
-};
+const THAI_MONTHS = ["ม.ค.","ก.พ.","มี.ค.","เม.ย.","พ.ค.","มิ.ย.","ก.ค.","ส.ค.","ก.ย.","ต.ค.","พ.ย.","ธ.ค."];
+const MY_MONTHS = ["ဇန်နဝါရီ","ဖေဖော်ဝါရီ","မတ်","ဧပြီ","မေ","ဇွန်","ဇူလိုင်","ဩဂုတ်","စက်တင်ဘာ","အောက်တိုဘာ","နိုဝင်ဘာ","ဒီဇင်ဘာ"];
 
+// API ส่งวันที่เป็นแบบไทย เช่น "30 พ.ย. 2569" → แปลงเป็นรูปแบบของภาษาที่เลือก
+function formatDate(thaiDate, lang){
+  if (lang === "th") return thaiDate;
+  const m = String(thaiDate).trim().match(/^(\d{1,2})\s+(\S+)\s+(\d{4})$/);
+  if (!m) return thaiDate;
+  const day = parseInt(m[1], 10);
+  const monthIdx = THAI_MONTHS.indexOf(m[2]);
+  const year = parseInt(m[3], 10) - 543;
+  if (monthIdx < 0) return thaiDate;
+  if (lang === "zh") return `${year}年${monthIdx + 1}月${day}日`;
+  return `${day} ${MY_MONTHS[monthIdx]} ${year}`;
+}
+
+// ===== ภาษา =====
+let currentLang = "th";
+let lastState = null; // จำผลล่าสุด เพื่อวาดใหม่เมื่อสลับภาษา
+
+function detectLang(){
+  try{
+    const saved = localStorage.getItem("badgeLang");
+    if (saved && I18N[saved]) return saved;
+  }catch(e){}
+  const nav = (navigator.language || "").toLowerCase();
+  if (nav.startsWith("zh")) return "zh";
+  if (nav.startsWith("my")) return "my";
+  return "th";
+}
+
+function setLang(lang){
+  if (!I18N[lang]) lang = "th";
+  currentLang = lang;
+  try{ localStorage.setItem("badgeLang", lang); }catch(e){}
+  const t = I18N[lang];
+  document.documentElement.lang = t.htmlLang;
+  document.title = t.docTitle;
+  document.querySelectorAll("[data-i18n]").forEach(el => { el.textContent = t[el.dataset.i18n]; });
+  document.querySelectorAll("[data-i18n-ph]").forEach(el => { el.placeholder = t[el.dataset.i18nPh]; });
+  document.querySelectorAll(".lang-btn").forEach(b => b.classList.toggle("active", b.dataset.lang === lang));
+  renderState();
+}
+
+document.querySelectorAll(".lang-btn").forEach(b => {
+  b.addEventListener("click", () => setLang(b.dataset.lang));
+});
+
+// ===== วาดผลลัพธ์ =====
 const empCodeInput = document.getElementById("empCode");
 const checkBtn = document.getElementById("checkBtn");
 const resultBox = document.getElementById("resultBox");
@@ -313,6 +525,60 @@ const noteLine = document.getElementById("noteLine");
 const stepsBox = document.getElementById("stepsBox");
 const stepsList = document.getElementById("stepsList");
 
+function escapeHtml(str){
+  return String(str).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+}
+
+function renderState(){
+  const t = I18N[currentLang];
+  if (!lastState){
+    resultBox.classList.remove("show");
+    stepsBox.style.display = "none";
+    return;
+  }
+
+  if (lastState.type === "error"){
+    nameLine.textContent = "";
+    badgeLine.innerHTML = `<span class="status-badge status-error"><span class="dot"></span>${t[lastState.key]}</span>`;
+    noteLine.textContent = "";
+    appointmentLine.style.display = "none";
+    notFoundBox.style.display = lastState.showNotFound ? "block" : "none";
+    stepsBox.style.display = "none";
+    resultBox.classList.add("show");
+    return;
+  }
+
+  // พบรหัส
+  const data = lastState.data;
+  notFoundBox.style.display = "none";
+  nameLine.textContent = data.name ? `${t.employee}${data.name}` : "";
+  const label = t.status[data.status];
+  if (label){
+    const cls = data.status === "อยู่ระหว่างดำเนินการ" ? "status-pending"
+              : data.status === "ทำเสร็จแล้ว" ? "status-done" : "status-received";
+    badgeLine.innerHTML = `<span class="status-badge ${cls}"><span class="dot"></span>${label}</span>`;
+  } else {
+    badgeLine.innerHTML = `<span class="status-badge status-error"><span class="dot"></span>${escapeHtml(data.status)}</span>`;
+  }
+  noteLine.textContent = data.note || "";
+
+  if (data.appointmentDate){
+    appointmentLine.innerHTML = `<div class="apt-title">${t.aptTitle}</div>${t.aptBody(escapeHtml(formatDate(data.appointmentDate, currentLang)))}`;
+    appointmentLine.style.display = "block";
+  } else {
+    appointmentLine.style.display = "none";
+  }
+
+  const steps = t.steps[data.status];
+  if (steps){
+    stepsList.innerHTML = steps.map(s => `<li>${s}</li>`).join("");
+    stepsBox.style.display = "block";
+  } else {
+    stepsBox.style.display = "none";
+  }
+  resultBox.classList.add("show");
+}
+
 empCodeInput.addEventListener("keydown", function(e){
   if (e.key === "Enter") checkStatus();
 });
@@ -320,12 +586,13 @@ empCodeInput.addEventListener("keydown", function(e){
 async function checkStatus(){
   const code = empCodeInput.value.trim();
   if (!code){
-    showError("กรุณากรอกรหัสพนักงาน");
+    lastState = { type: "error", key: "errEmpty" };
+    renderState();
     return;
   }
 
   checkBtn.disabled = true;
-  checkBtn.textContent = "กำลังเช็ค...";
+  checkBtn.textContent = I18N[currentLang].checking;
   resultBox.classList.remove("show");
   stepsBox.style.display = "none";
 
@@ -335,50 +602,23 @@ async function checkStatus(){
 
     if (!data.found){
       if (data.error === "CODE_NOT_FOUND"){
-        showError("ไม่พบรหัสพนักงานนี้ในระบบ", true);
+        lastState = { type: "error", key: "errNotFound", showNotFound: true };
       } else {
-        showError("ระบบขัดข้อง กรุณาลองใหม่อีกครั้ง หรือแจ้งผ่าน LINE OA");
+        lastState = { type: "error", key: "errSystem" };
       }
-      return;
-    }
-    notFoundBox.style.display = "none";
-
-    const statusInfo = STATUS_MAP[data.status] || { cls: "status-error", label: data.status };
-    nameLine.textContent = data.name ? `พนักงาน: ${data.name}` : "";
-    badgeLine.innerHTML = `<span class="status-badge ${statusInfo.cls}"><span class="dot"></span>${statusInfo.label}</span>`;
-    noteLine.textContent = data.note || "";
-
-    if (data.appointmentDate){
-      appointmentLine.innerHTML = `<div class="apt-title">📅 นัดทำบัตรพนักงาน</div>วันที่ ${data.appointmentDate} เวลา 08:00-16:00 น.<br>ณ ห้องสรรหา (วันจันทร์-ศุกร์)`;
-      appointmentLine.style.display = "block";
     } else {
-      appointmentLine.style.display = "none";
+      lastState = { type: "found", data: data };
     }
-
-    resultBox.classList.add("show");
-
-    const steps = STEPS_MAP[data.status];
-    if (steps){
-      stepsList.innerHTML = steps.map(s => `<li>${s}</li>`).join("");
-      stepsBox.style.display = "block";
-    }
-
   }catch(err){
-    showError("เกิดข้อผิดพลาดในการเชื่อมต่อ กรุณาลองใหม่อีกครั้ง");
+    lastState = { type: "error", key: "errConn" };
   }finally{
     checkBtn.disabled = false;
-    checkBtn.textContent = "เช็คเลย";
+    checkBtn.textContent = I18N[currentLang].checkBtn;
+    renderState();
   }
 }
 
-function showError(msg, showNotFoundNote){
-  nameLine.textContent = "";
-  badgeLine.innerHTML = `<span class="status-badge status-error"><span class="dot"></span>${msg}</span>`;
-  noteLine.textContent = "";
-  appointmentLine.style.display = "none";
-  notFoundBox.style.display = showNotFoundNote ? "block" : "none";
-  resultBox.classList.add("show");
-}
+setLang(detectLang());
 </script>
 
 </body>
