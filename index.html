@@ -340,7 +340,8 @@ const I18N = {
     placeholder: "เช่น 12345",
     checkBtn: "เช็คเลย",
     checking: "กำลังเช็ค...",
-    employee: "พนักงาน: ",
+    startDate: "วันเริ่มงาน: ",
+    startHint: " — หากไม่ตรง โปรดตรวจสอบรหัสอีกครั้ง",
     status: {
       "อยู่ระหว่างดำเนินการ": "🟡 อยู่ระหว่างดำเนินการ",
       "ทำเสร็จแล้ว": "🔵 ทำบัตรเสร็จแล้ว รอเรียกรับ",
@@ -385,7 +386,8 @@ const I18N = {
     placeholder: "例如 12345",
     checkBtn: "查詢",
     checking: "查詢中...",
-    employee: "員工：",
+    startDate: "到職日：",
+    startHint: " — 若不符，請再確認編號",
     status: {
       "อยู่ระหว่างดำเนินการ": "🟡 處理中",
       "ทำเสร็จแล้ว": "🔵 員工證已製作完成，待通知領取",
@@ -430,7 +432,8 @@ const I18N = {
     placeholder: "ဥပမာ 12345",
     checkBtn: "စစ်ဆေးမည်",
     checking: "စစ်ဆေးနေသည်...",
-    employee: "ဝန်ထမ်း - ",
+    startDate: "အလုပ်စတင်သည့်ရက် - ",
+    startHint: " — မကိုက်ညီပါက ကုဒ်ကို ထပ်စစ်ပါ",
     status: {
       "อยู่ระหว่างดำเนินการ": "🟡 ဆောင်ရွက်နေဆဲ",
       "ทำเสร็จแล้ว": "🔵 ကတ်ပြုလုပ်ပြီးပါပြီ၊ လက်ခံရန် စောင့်ဆိုင်းပါ",
@@ -551,7 +554,7 @@ function renderState(){
   // พบรหัส
   const data = lastState.data;
   notFoundBox.style.display = "none";
-  nameLine.textContent = data.name ? `${t.employee}${data.name}` : "";
+  nameLine.textContent = data.startDate ? `${t.startDate}${formatDate(data.startDate, currentLang)}${t.startHint}` : "";
   const label = t.status[data.status];
   if (label){
     const cls = data.status === "อยู่ระหว่างดำเนินการ" ? "status-pending"
