@@ -333,8 +333,8 @@ const I18N = {
     docTitle: "เช็คสถานะบัตรพนักงาน | UNITECH PCB",
     title: "เช็คสถานะบัตรพนักงาน",
     sub: "UNITECH PCB (Thailand) — กรอกรหัสพนักงานเพื่อตรวจสอบสถานะ",
-    lineTitle: "ผ่านทดลองงานแล้ว? แอดไลน์เพื่อทำบัตรพนักงาน",
-    lineDesc: "ส่งรูปและข้อมูลสำหรับทำบัตรได้ที่ LINE OA นี้ (รับเฉพาะเรื่องบัตรพนักงานเท่านั้น)",
+    lineTitle: "ผ่านทดลองงานแล้ว ภายใน 1 สัปดาห์ ให้ส่งข้อมูลเพื่อทำบัตรพนักงาน",
+    lineDesc: "แอดไลน์ @026fnjdz แล้วส่งรูปและข้อมูลสำหรับทำบัตร (LINE OA นี้รับเฉพาะเรื่องบัตรพนักงานเท่านั้น)",
     lineBtn: "แอดไลน์ @026fnjdz",
     label: "เช็คสถานะ: รหัสพนักงาน",
     placeholder: "เช่น 12345",
@@ -382,8 +382,8 @@ const I18N = {
     docTitle: "員工證狀態查詢 | UNITECH PCB",
     title: "員工證狀態查詢",
     sub: "UNITECH PCB (Thailand) — 請輸入員工編號查詢狀態",
-    lineTitle: "已通過試用期？請加 LINE 辦理員工證",
-    lineDesc: "請透過此 LINE 官方帳號傳送辦證所需的照片與資料（僅受理員工證相關事項）",
+    lineTitle: "已通過試用期後，請於 1 週內傳送資料以辦理員工證",
+    lineDesc: "請加入 LINE 官方帳號 @026fnjdz，並傳送辦證所需的照片與資料（此帳號僅受理員工證相關事項）",
     lineBtn: "加入 LINE @026fnjdz",
     label: "查詢狀態：員工編號",
     placeholder: "例如 12345",
@@ -431,8 +431,8 @@ const I18N = {
     docTitle: "ဝန်ထမ်းကတ် အခြေအနေစစ်ရန် | UNITECH PCB",
     title: "ဝန်ထမ်းကတ် အခြေအနေ စစ်ဆေးရန်",
     sub: "UNITECH PCB (Thailand) — အခြေအနေစစ်ရန် ဝန်ထမ်းကုဒ်ကို ထည့်ပါ",
-    lineTitle: "စမ်းသပ်ကာလ ကျော်ပြီးပြီလား? ဝန်ထမ်းကတ်လုပ်ရန် LINE ထည့်ပါ",
-    lineDesc: "ကတ်လုပ်ရန် ဓာတ်ပုံနှင့် အချက်အလက်များကို ဤ LINE OA သို့ ပို့ပါ (ဝန်ထမ်းကတ်ဆိုင်ရာ ကိစ္စများကိုသာ လက်ခံပါသည်)",
+    lineTitle: "စမ်းသပ်ကာလ ကျော်ပြီးနောက် 1 ပတ်အတွင်း ဝန်ထမ်းကတ်ပြုလုပ်ရန် အချက်အလက်များ ပို့ပါ",
+    lineDesc: "LINE OA @026fnjdz ကို ထည့်ပြီး ကတ်ပြုလုပ်ရန် ဓာတ်ပုံနှင့် အချက်အလက်များ ပို့ပါ (ဝန်ထမ်းကတ်ဆိုင်ရာ ကိစ္စများကိုသာ လက်ခံပါသည်)",
     lineBtn: "LINE @026fnjdz ထည့်ရန်",
     label: "အခြေအနေစစ်ရန် - ဝန်ထမ်းကုဒ်",
     placeholder: "ဥပမာ 12345",
@@ -574,18 +574,8 @@ function renderState(){
   }
   noteLine.textContent = data.note || "";
 
-  if (data.appointmentDate){
-    appointmentLine.innerHTML = `<div class="apt-title">${t.aptTitle}</div>${t.aptBody(escapeHtml(formatDate(data.appointmentDate, currentLang)))}`;
-    appointmentLine.style.display = "block";
-  } else if (data.windowStart && data.windowEnd && !data.windowExpired){
-    appointmentLine.innerHTML = `<div class="apt-title">${t.winTitle}</div>${t.winBody(escapeHtml(formatDate(data.windowStart, currentLang)), escapeHtml(formatDate(data.windowEnd, currentLang)))}`;
-    appointmentLine.style.display = "block";
-  } else if (data.windowExpired){
-    appointmentLine.innerHTML = escapeHtml(t.winExpired);
-    appointmentLine.style.display = "block";
-  } else {
-    appointmentLine.style.display = "none";
-  }
+  // ไม่แสดงวันนัด/ช่วงวันที่ — ใช้ข้อความในกล่อง LINE ด้านบนแทน
+  appointmentLine.style.display = "none";
 
   const steps = t.steps[data.status];
   if (steps){
